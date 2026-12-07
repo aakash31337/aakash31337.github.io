@@ -5,13 +5,17 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="desk">
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="atlas">
       {% include header.html %}
-      <main class="sheet" id="main">
-        {{ content }}
-      </main>
-      {% include footer.html %}
+      <div class="atlas__main">
+        <main class="plate" id="main">
+          {{ content }}
+        </main>
+        {% include footer.html %}
+      </div>
     </div>
+    <div class="lamp" aria-hidden="true"><span class="lamp__top"></span><span class="lamp__bot"></span></div>
     {% include reader.html %}
     <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   </body>

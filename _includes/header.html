@@ -1,18 +1,25 @@
-<header class="site-head">
-  <a class="brand" href="{{ '/' | relative_url }}">
-    <img
-      class="brand__mark"
-      src="{{ site.avatar | relative_url }}"
-      alt=""
-      width="46"
-      height="46"
-      loading="eager"
-    >
-    <span class="brand__name">{{ site.title }}</span>
+<header class="rail">
+  <a class="rail__brand" href="{{ '/' | relative_url }}">
+    <span class="rail__mark">
+      <svg viewBox="0 0 100 100" aria-hidden="true" fill="none">
+        <g class="compass__ring" stroke="currentColor">
+          <circle cx="50" cy="50" r="47" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="43" stroke-width="0.6"/>
+          <circle cx="50" cy="50" r="40" stroke-width="2.6" stroke-dasharray="0.7 4.78" opacity="0.7"/>
+          <path d="M50 1 L55.5 14 L44.5 14Z" fill="#8c2f2b" stroke="none"/>
+          <path d="M99 50 L86 55.5 L86 44.5Z" fill="currentColor" stroke="none"/>
+          <path d="M50 99 L44.5 86 L55.5 86Z" fill="currentColor" stroke="none"/>
+          <path d="M1 50 L14 44.5 L14 55.5Z" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>
+      <img class="rail__avatar" src="{{ site.avatar | relative_url }}" alt="" width="70" height="70" loading="eager">
+    </span>
+    <span class="rail__name">{{ site.title }}</span>
+    <span class="rail__tag">{{ site.tagline }}</span>
   </a>
 
   {% assign nav_pages = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
-  <nav class="tabs" aria-label="Primary">
+  <nav class="legend" aria-label="Primary">
     {% for item in nav_pages %}
       {% assign is_active = false %}
       {% if page.url == item.url %}
@@ -23,7 +30,7 @@
         {% assign is_active = true %}
       {% endif %}
       <a
-        class="tab{% if is_active %} is-active{% endif %}"
+        class="legend__link{% if is_active %} is-active{% endif %}"
         href="{{ item.url | relative_url }}"
         {% if is_active %}aria-current="page"{% endif %}
       >{{ item.title }}</a>

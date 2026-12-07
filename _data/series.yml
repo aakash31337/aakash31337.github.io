@@ -5,11 +5,33 @@
 #   categories: [Series Name, Sub Topic]
 #
 # Add an entry here only for a series you want on the site before its first
-# post, or to fix its position in the deck.
+# post, or to fix its position and description.
 #
 # - name: Series Name
 #   description: <optional, shown on the series page>
 #   order: <optional, lower shows first>
 
 - name: AI Foundations for Security Engineers
+  description: How language models work, where they break, and how to test them.
   order: 1
+- name: Web Security
+  description: The web platform from an attacker's side, one protocol at a time.
+  order: 2
+- name: Network Fundamentals
+  description: Packets, ports and protocols, explained before they are exploited.
+  order: 3
+- name: Linux for Defenders
+  description: The shell, permissions and logs you need to read a compromised host.
+  order: 4
+- name: Cryptography Basics
+  description: Hashes, keys and the mistakes that make them useless.
+  order: 5
+- name: Cloud IAM Notes
+  description: Identities, roles and policies in the big three clouds.
+  order: 6
+- name: Incident Response
+  description: What to do in the first hour, and how to write it down.
+  order: 7
+- name: Reverse Engineering Basics
+  description: Reading binaries when no source code is available.
+  order: 8

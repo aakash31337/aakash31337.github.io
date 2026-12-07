@@ -2,19 +2,24 @@
 layout: default
 ---
 
-  <header class="page-head">
-    <p class="page-head__kicker">
-      <a href="{{ '/series/' | relative_url }}">Series</a>
-    </p>
-    <h1 class="page-head__title">{{ page.title }}</h1>
-    <p class="page-head__meta">
-      {{ page.posts.size }} {% if page.posts.size == 1 %}note{% else %}notes{% endif %}
-    </p>
-  </header>
+<header class="page-head">
+  <p class="page-head__kicker">
+    <a href="{{ '/series/' | relative_url }}">All series</a>
+  </p>
+  <h1 class="page-head__title">{{ page.title }}</h1>
+  {% if page.series_description %}
+    <p class="page-head__lead">{{ page.series_description }}</p>
+  {% endif %}
+  <p class="page-head__meta">
+    {{ page.all_posts.size }} {% if page.all_posts.size == 1 %}note{% else %}notes{% endif %}, in reading order
+  </p>
+</header>
 
-  <div class="deck deck--posts">
-    {% for post in page.posts %}
-      {% assign position = forloop.index | prepend: '0' | slice: -2, 2 %}
-      {% include post-card.html post=post num=position %}
-    {% endfor %}
-  </div>
+<div class="entries trail">
+  {% for post in page.posts %}
+    {% assign position = post.series_index | prepend: '0' | slice: -2, 2 %}
+    {% include post-entry.html post=post num=position %}
+  {% endfor %}
+</div>
+
+{% include pager.html p=page.paginator %}

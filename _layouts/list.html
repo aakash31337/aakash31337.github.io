@@ -2,18 +2,20 @@
 layout: default
 ---
 
-  <header class="page-head">
-    <p class="page-head__kicker">
-      <a href="{{ page.list_root | relative_url }}">{{ page.list_kind | capitalize }}</a>
-    </p>
-    <h1 class="page-head__title">{{ page.title }}</h1>
-    <p class="page-head__meta">
-      {{ page.posts.size }} {% if page.posts.size == 1 %}note{% else %}notes{% endif %}
-    </p>
-  </header>
+<header class="page-head">
+  <p class="page-head__kicker">
+    <a href="{{ page.list_root | relative_url }}">{{ page.list_kind | capitalize }}</a>
+  </p>
+  <h1 class="page-head__title">{{ page.title }}</h1>
+  <p class="page-head__meta">
+    {{ page.paginator.total }} {% if page.paginator.total == 1 %}note{% else %}notes{% endif %}
+  </p>
+</header>
 
-  <div class="deck deck--posts">
-    {% for post in page.posts %}
-      {% include post-card.html post=post %}
-    {% endfor %}
-  </div>
+<div class="entries">
+  {% for post in page.posts %}
+    {% include post-entry.html post=post %}
+  {% endfor %}
+</div>
+
+{% include pager.html p=page.paginator %}

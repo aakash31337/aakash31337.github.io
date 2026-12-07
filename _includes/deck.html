@@ -1,22 +1,15 @@
-{% assign series_pages = site.pages | where: "layout", "series" | sort: "series_rank" %}
-
 <div class="deck">
-  {% for series in series_pages %}
-    <a class="series-card" href="{{ series.url | relative_url }}">
-      <span class="series-card__head">
-        <span class="series-card__name">{{ series.title }}</span>
-        <span class="series-card__count">{{ series.posts.size | prepend: '0' | slice: -2, 2 }}</span>
-      </span>
-
-      {% if series.posts.size > 0 %}
-        <span class="series-card__rows">
-          {% for post in series.posts limit: 3 %}
-            <span class="series-card__row">
-              <span class="series-card__row-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-              <span class="series-card__row-title">{{ post.title }}</span>
-            </span>
-          {% endfor %}
-        </span>
+  {% for series in include.items %}
+    {% assign total = series.all_posts.size %}
+    <a class="region" href="{{ series.url | relative_url }}">
+      <span class="region__name">{{ series.title }}</span>
+      <span class="region__count">{{ total }} {% if total == 1 %}note{% else %}notes{% endif %}</span>
+      {% if series.series_description %}
+        <span class="region__desc">{{ series.series_description }}</span>
+      {% endif %}
+      {% assign newest = series.all_posts | last %}
+      {% if newest %}
+        <span class="region__latest">Latest: {{ newest.title }}</span>
       {% endif %}
     </a>
   {% endfor %}

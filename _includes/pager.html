@@ -1,0 +1,30 @@
+{% assign p = include.p %}
+{% if p and p.total_pages > 1 %}
+  {% assign last_index = p.first_index | plus: p.per_page | minus: 1 | at_most: p.total %}
+  <nav class="pager" aria-label="Pages">
+    {% if p.prev_url %}
+      <a class="pager__step" rel="prev" href="{{ p.prev_url | relative_url }}">&lsaquo; Previous page</a>
+    {% else %}
+      <span class="pager__step is-off" aria-hidden="true">&lsaquo; Previous page</span>
+    {% endif %}
+
+    <ol class="pager__pins">
+      {% for item in p.pages %}
+        <li>
+          {% if item.n == p.page %}
+            <span class="pager__pin is-current" aria-current="page">{{ item.n }}</span>
+          {% else %}
+            <a class="pager__pin" href="{{ item.url | relative_url }}" aria-label="Page {{ item.n }}">{{ item.n }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+
+    {% if p.next_url %}
+      <a class="pager__step pager__step--next" rel="next" href="{{ p.next_url | relative_url }}">Next page &rsaquo;</a>
+    {% else %}
+      <span class="pager__step pager__step--next is-off" aria-hidden="true">Next page &rsaquo;</span>
+    {% endif %}
+  </nav>
+  <p class="pager__note">Showing {{ p.first_index }} to {{ last_index }} of {{ p.total }}</p>
+{% endif %}

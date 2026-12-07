@@ -2,26 +2,24 @@
 layout: default
 ---
 
-{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign years = page.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 
-  <header class="page-head">
-    <h1 class="page-head__title">{{ page.title }}</h1>
-  </header>
+<header class="page-head">
+  <h1 class="page-head__title">{{ page.title }}</h1>
+  <p class="page-head__meta">{{ page.paginator.total }} notes, newest first</p>
+</header>
 
-  <div class="archive">
-    {% for year in years %}
-      <section class="archive__year">
-        <h2 class="archive__label">{{ year.name }}</h2>
-        <ul class="archive__list">
-          {% for post in year.items %}
-            <li class="archive__item">
-              <a href="{{ post.url | relative_url }}">
-                <span class="archive__title">{{ post.title }}</span>
-                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endfor %}
-  </div>
+<div class="archive">
+  {% for year in years %}
+    <section class="archive__year">
+      <h2 class="archive__label">{{ year.name }}</h2>
+      <div class="entries">
+        {% for post in year.items %}
+          {% include post-entry.html post=post %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>
+
+{% include pager.html p=page.paginator %}

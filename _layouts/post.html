@@ -7,48 +7,54 @@ layout: default
 <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
 <article class="post">
-      <header class="post-head">
-      {% if page.series %}
-        <p class="post-kicker">
-          <a href="{{ page.series_url | relative_url }}">{{ page.series }}</a>
-          <span class="post-kicker__pos">
-            {{ page.series_index | prepend: '0' | slice: -2, 2 }} / {{ page.series_total | prepend: '0' | slice: -2, 2 }}
-          </span>
-        </p>
-      {% endif %}
-
-      <h1 class="post-title">{{ page.title }}</h1>
-
-      <p class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-        <span>{{ reading_minutes }} min read</span>
+  <header class="post-head">
+    {% if page.series %}
+      <p class="post-kicker">
+        <a href="{{ page.series_url | relative_url }}">{{ page.series }}</a>
+        <span>Note {{ page.series_index }} of {{ page.series_total }}</span>
       </p>
-    </header>
+    {% endif %}
 
-    <div class="post-body">
-      <div class="prose" id="post-content">
-        {{ content }}
-      </div>
+    <h1 class="post-title">{{ page.title }}</h1>
 
-      <aside class="toc" id="toc" hidden>
-        <p class="toc__label">On this page</p>
-        <ol class="toc__list" id="toc-list"></ol>
-      </aside>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ reading_minutes }} min read</span>
+    </p>
+  </header>
+
+  <div class="post-body">
+    <div class="prose" id="post-content">
+      {{ content }}
     </div>
 
-    {% if page.series %}
-      {% assign series_page = site.pages | where: "layout", "series" | where: "title", page.series | first %}
-      {% assign next_post = series_page.posts[page.series_index] %}
-      <nav class="post-foot" aria-label="Series">
-        {% if next_post %}
-          {% assign next_num = next_post.series_index | prepend: '0' | slice: -2, 2 %}
-          <p class="post-foot__label">Next in this series</p>
-          {% include post-card.html post=next_post num=next_num %}
-        {% else %}
-          <p class="post-foot__label">
-            <a href="{{ page.series_url | relative_url }}">{{ page.series }}</a>
-          </p>
+    <aside class="toc" id="toc" hidden>
+      <p class="toc__label">On this page</p>
+      <ol class="toc__list" id="toc-list"></ol>
+    </aside>
+  </div>
+
+  {% if page.series %}
+    {% assign series_page = site.pages | where: "layout", "series" | where: "series_name", page.series | first %}
+    {% assign trail = series_page.all_posts %}
+    {% assign prev_i = page.series_index | minus: 2 %}
+    {% assign prev_post = nil %}
+    {% if page.series_index > 1 %}{% assign prev_post = trail[prev_i] %}{% endif %}
+    {% assign next_post = trail[page.series_index] %}
+    <nav class="post-foot" aria-label="Series">
+      <p class="post-foot__label">More in {{ page.series }}</p>
+      <div class="post-foot__pair">
+        {% if prev_post %}
+          <div>
+            {% include post-entry.html post=prev_post num="‹" %}
+          </div>
         {% endif %}
-      </nav>
-    {% endif %}
+        {% if next_post %}
+          <div>
+            {% include post-entry.html post=next_post num="›" %}
+          </div>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
 </article>
