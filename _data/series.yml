@@ -10,16 +10,3 @@
 # - name: Series Name
 #   description: <optional, shown on the series page>
 #   order: <optional, lower shows first>
-
-- name: OWASP Foundations
-  description: The core ideas behind OWASP work, explained for understanding and interviews.
-  order: 1
-- name: OWASP Web
-  description: Web application security concepts, from the OWASP side.
-  order: 2
-- name: OWASP API
-  description: API security concepts, from the OWASP side.
-  order: 3
-- name: OWASP Android
-  description: Android app security concepts, from the OWASP side.
-  order: 4
