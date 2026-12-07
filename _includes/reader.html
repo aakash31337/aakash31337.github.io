@@ -1,12 +1,23 @@
 <div class="reader" id="reader">
   <section class="reader__panel" id="reader-panel" aria-label="Reading settings" hidden>
-    <h2 class="reader__title">Reading settings</h2>
+    <header class="reader__head">
+      <h2 class="reader__title">Reading settings</h2>
+      <button type="button" class="reader__close" id="reader-close" aria-label="Close reading settings">&times;</button>
+    </header>
+
+    <div class="reader__preview" id="reader-preview" aria-hidden="true">
+      The quick brown fox jumps over the lazy dog. Pick what feels easy on your eyes.
+    </div>
+
+    <h3 class="reader__section">Text</h3>
 
     <fieldset class="reader__group">
       <legend>Font</legend>
-      <div class="seg">
+      <div class="seg seg--3">
         <button type="button" data-set="font" data-value="serif" style="font-family: 'Literata', Georgia, serif">Serif</button>
         <button type="button" data-set="font" data-value="sans" style="font-family: 'Atkinson Hyperlegible', sans-serif">Sans</button>
+        <button type="button" data-set="font" data-value="easy" style="font-family: 'Lexend', sans-serif">Easy</button>
+        <button type="button" data-set="font" data-value="slab" style="font-family: 'Roboto Slab', serif">Slab</button>
         <button type="button" data-set="font" data-value="hand" style="font-family: 'Kalam', cursive">Hand</button>
         <button type="button" data-set="font" data-value="mono" style="font-family: 'Spline Sans Mono', monospace">Mono</button>
       </div>
@@ -15,7 +26,9 @@
     <div class="reader__group">
       <label for="reader-size" class="reader__label"><strong>Text size</strong></label>
       <div class="reader__size">
-        <input type="range" id="reader-size" min="15" max="28" step="1" value="19">
+        <button type="button" class="step" id="size-down" aria-label="Smaller text">A-</button>
+        <input type="range" id="reader-size" min="14" max="32" step="1" value="19">
+        <button type="button" class="step" id="size-up" aria-label="Larger text">A+</button>
         <span id="reader-size-out">19px</span>
       </div>
     </div>
@@ -23,27 +36,77 @@
     <fieldset class="reader__group">
       <legend>Line spacing</legend>
       <div class="seg">
-        <button type="button" data-set="lh" data-value="1.6">Snug</button>
-        <button type="button" data-set="lh" data-value="1.8">Normal</button>
-        <button type="button" data-set="lh" data-value="2.1">Roomy</button>
+        <button type="button" data-set="lh" data-value="1.5">Tight</button>
+        <button type="button" data-set="lh" data-value="1.7">Snug</button>
+        <button type="button" data-set="lh" data-value="1.9">Normal</button>
+        <button type="button" data-set="lh" data-value="2.2">Roomy</button>
       </div>
     </fieldset>
 
     <fieldset class="reader__group">
-      <legend>Paper</legend>
+      <legend>Letter spacing</legend>
       <div class="seg">
-        <button type="button" data-set="paper" data-value="cream">Cream</button>
-        <button type="button" data-set="paper" data-value="sepia">Sepia</button>
-        <button type="button" data-set="paper" data-value="lamp">Lamp</button>
+        <button type="button" data-set="ls" data-value="-0.01">Tight</button>
+        <button type="button" data-set="ls" data-value="0">Normal</button>
+        <button type="button" data-set="ls" data-value="0.03">Wide</button>
+        <button type="button" data-set="ls" data-value="0.06">Wider</button>
       </div>
     </fieldset>
 
+    <fieldset class="reader__group">
+      <legend>Alignment</legend>
+      <div class="seg">
+        <button type="button" data-set="align" data-value="left">Left</button>
+        <button type="button" data-set="align" data-value="justify">Justified</button>
+      </div>
+    </fieldset>
+
+    <h3 class="reader__section">Page</h3>
+
+    <fieldset class="reader__group">
+      <legend>Paper</legend>
+      <div class="seg seg--3">
+        <button type="button" data-set="paper" data-value="cream">Cream</button>
+        <button type="button" data-set="paper" data-value="sepia">Sepia</button>
+        <button type="button" data-set="paper" data-value="white">White</button>
+        <button type="button" data-set="paper" data-value="mint">Mint</button>
+        <button type="button" data-set="paper" data-value="lamp">Lamp</button>
+        <button type="button" data-set="paper" data-value="night">Night</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="reader__group">
+      <legend>Reading width</legend>
+      <div class="seg">
+        <button type="button" data-set="width" data-value="narrow">Narrow</button>
+        <button type="button" data-set="width" data-value="medium">Medium</button>
+        <button type="button" data-set="width" data-value="wide">Wide</button>
+        <button type="button" data-set="width" data-value="full">Full</button>
+      </div>
+    </fieldset>
+
+    <label class="reader__switch">
+      <span>Notebook lines</span>
+      <input type="checkbox" id="reader-lines">
+    </label>
+
+    <h3 class="reader__section" id="reader-focus-head">Focus</h3>
+
     <label class="reader__switch" id="reader-focus-row">
-      <span>Focus reading</span>
+      <span>Focus reading <small>press F</small></span>
       <input type="checkbox" id="reader-focus">
     </label>
 
-    <button type="button" class="reader__reset" id="reader-reset">Reset</button>
+    <fieldset class="reader__group" id="reader-dim-row">
+      <legend>Dim the rest</legend>
+      <div class="seg">
+        <button type="button" data-set="dim" data-value="0.5">Light</button>
+        <button type="button" data-set="dim" data-value="0.22">Medium</button>
+        <button type="button" data-set="dim" data-value="0.08">Strong</button>
+      </div>
+    </fieldset>
+
+    <button type="button" class="reader__reset" id="reader-reset">Reset to defaults</button>
   </section>
 
   <button type="button" class="reader__fab reader__fab--focus" id="focus-toggle" aria-pressed="false" title="Focus reading (F)" hidden>

@@ -5,7 +5,7 @@
 
   var root = document.documentElement;
   var STORE = 'a31-reader';
-  var DEFAULTS = { font: 'serif', size: window.innerWidth >= 1500 ? 21 : 19, lh: 1.8, paper: 'cream', focus: false };
+  var DEFAULTS = { font: 'serif', size: window.innerWidth >= 1500 ? 21 : 19, lh: 1.9, ls: 0, align: 'left', width: 'full', lines: true, dim: 0.22, paper: 'cream', focus: false };
   var prose = document.querySelector('.prose');
   var isPost = !!document.getElementById('post-content');
 
@@ -180,6 +180,10 @@
   var sizeInput = document.getElementById('reader-size');
   var sizeOut = document.getElementById('reader-size-out');
   var resetBtn = document.getElementById('reader-reset');
+  var linesBox = document.getElementById('reader-lines');
+  var closeBtn = document.getElementById('reader-close');
+  var dimRow = document.getElementById('reader-dim-row');
+  var focusHead = document.getElementById('reader-focus-head');
 
   var readSaved = function () {
     var saved = {};
@@ -194,6 +198,7 @@
     return state;
   };
 
+  var sizeStep;
   var state = readSaved();
 
   var save = function () {
@@ -205,6 +210,11 @@
     root.setAttribute('data-font', state.font);
     root.style.setProperty('--fs', state.size + 'px');
     root.style.setProperty('--lh', String(state.lh));
+    root.style.setProperty('--ls', state.ls + 'em');
+    root.style.setProperty('--dim', String(state.dim));
+    root.setAttribute('data-align', state.align);
+    root.setAttribute('data-width', state.width);
+    if (state.lines) { root.removeAttribute('data-lines'); } else { root.setAttribute('data-lines', 'off'); }
 
     if (state.focus) {
       root.setAttribute('data-focus', 'on');
@@ -224,6 +234,7 @@
     if (sizeInput) { sizeInput.value = state.size; }
     if (sizeOut) { sizeOut.textContent = state.size + 'px'; }
     if (focusBox) { focusBox.checked = !!state.focus; }
+    if (linesBox) { linesBox.checked = !!state.lines; }
     if (focusBtn) { focusBtn.setAttribute('aria-pressed', String(!!state.focus)); }
 
     queueSnap();
@@ -239,6 +250,8 @@
   if (toggle && panel) {
     if (focusBtn) { focusBtn.hidden = !prose; }
     if (focusRow) { focusRow.hidden = !prose; }
+    if (dimRow) { dimRow.hidden = !prose; }
+    if (focusHead) { focusHead.hidden = !prose; }
 
     toggle.addEventListener('click', function () {
       var open = panel.hidden;
@@ -264,7 +277,7 @@
       var btn = event.target.closest('[data-set]');
       if (!btn) { return; }
       var key = btn.dataset.set;
-      var value = key === 'lh' ? parseFloat(btn.dataset.value) : btn.dataset.value;
+      var value = (key === 'lh' || key === 'ls' || key === 'dim') ? parseFloat(btn.dataset.value) : btn.dataset.value;
       var patch = {};
       patch[key] = value;
       change(patch);
@@ -272,6 +285,16 @@
 
     sizeInput.addEventListener('input', function () {
       change({ size: parseInt(sizeInput.value, 10) });
+    });
+
+    sizeStep = function (d) { change({ size: Math.min(32, Math.max(14, state.size + d)) }); };
+    document.getElementById('size-down').addEventListener('click', function () { sizeStep(-1); });
+    document.getElementById('size-up').addEventListener('click', function () { sizeStep(1); });
+    linesBox.addEventListener('change', function () { change({ lines: linesBox.checked }); });
+    closeBtn.addEventListener('click', function () {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
     });
 
     focusBox.addEventListener('change', function () {
