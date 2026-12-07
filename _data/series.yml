@@ -10,3 +10,7 @@
 # - name: Series Name
 #   description: <optional, shown on the series page>
 #   order: <optional, lower shows first>
+
+- name: First-Principles AppSec
+  description: Offensive Mechanics & Defensive Architecture
+  order: 1
