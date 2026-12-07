@@ -3,9 +3,9 @@
   {% assign last_index = p.first_index | plus: p.per_page | minus: 1 | at_most: p.total %}
   <nav class="pager" aria-label="Pages">
     {% if p.prev_url %}
-      <a class="pager__step" rel="prev" href="{{ p.prev_url | relative_url }}">&lsaquo; Previous page</a>
+      <a class="pager__step" rel="prev" href="{{ p.prev_url | relative_url }}">&lsaquo; Previous</a>
     {% else %}
-      <span class="pager__step is-off" aria-hidden="true">&lsaquo; Previous page</span>
+      <span class="pager__step is-off" aria-hidden="true">&lsaquo; Previous</span>
     {% endif %}
 
     <ol class="pager__pins">
@@ -21,9 +21,9 @@
     </ol>
 
     {% if p.next_url %}
-      <a class="pager__step pager__step--next" rel="next" href="{{ p.next_url | relative_url }}">Next page &rsaquo;</a>
+      <a class="pager__step pager__step--next" rel="next" href="{{ p.next_url | relative_url }}">Next &rsaquo;</a>
     {% else %}
-      <span class="pager__step pager__step--next is-off" aria-hidden="true">Next page &rsaquo;</span>
+      <span class="pager__step pager__step--next is-off" aria-hidden="true">Next &rsaquo;</span>
     {% endif %}
   </nav>
   <p class="pager__note">Showing {{ p.first_index }} to {{ last_index }} of {{ p.total }}</p>

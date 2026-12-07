@@ -20,7 +20,7 @@ module Pagination
     TERM_POSTS = 12
     ARCHIVE_POSTS = 20
     HOME_LATEST = 6
-    HOME_REGIONS = 4
+    HOME_REGIONS = 6
 
     def generate(site)
       pages = site.pages.dup

@@ -5,17 +5,17 @@
     <fieldset class="reader__group">
       <legend>Font</legend>
       <div class="seg">
-        <button type="button" data-set="font" data-value="serif" style="font-family: 'Newsreader', Georgia, serif">Classic</button>
-        <button type="button" data-set="font" data-value="book" style="font-family: 'Literata', Georgia, serif">Book</button>
-        <button type="button" data-set="font" data-value="sans" style="font-family: 'Atkinson Hyperlegible', sans-serif">Clear</button>
+        <button type="button" data-set="font" data-value="serif" style="font-family: 'Literata', Georgia, serif">Serif</button>
+        <button type="button" data-set="font" data-value="sans" style="font-family: 'Atkinson Hyperlegible', sans-serif">Sans</button>
+        <button type="button" data-set="font" data-value="hand" style="font-family: 'Kalam', cursive">Hand</button>
         <button type="button" data-set="font" data-value="mono" style="font-family: 'Spline Sans Mono', monospace">Mono</button>
       </div>
     </fieldset>
 
     <div class="reader__group">
-      <label for="reader-size" class="reader__label">Text size</label>
+      <label for="reader-size" class="reader__label"><strong>Text size</strong></label>
       <div class="reader__size">
-        <input type="range" id="reader-size" min="15" max="30" step="1" value="19">
+        <input type="range" id="reader-size" min="15" max="28" step="1" value="19">
         <span id="reader-size-out">19px</span>
       </div>
     </div>
@@ -23,42 +23,31 @@
     <fieldset class="reader__group">
       <legend>Line spacing</legend>
       <div class="seg">
-        <button type="button" data-set="lh" data-value="1.55">Snug</button>
-        <button type="button" data-set="lh" data-value="1.75">Normal</button>
-        <button type="button" data-set="lh" data-value="2">Roomy</button>
+        <button type="button" data-set="lh" data-value="1.6">Snug</button>
+        <button type="button" data-set="lh" data-value="1.8">Normal</button>
+        <button type="button" data-set="lh" data-value="2.1">Roomy</button>
       </div>
     </fieldset>
 
     <fieldset class="reader__group">
       <legend>Paper</legend>
       <div class="seg">
-        <button type="button" data-set="paper" data-value="parchment">Parchment</button>
-        <button type="button" data-set="paper" data-value="vellum">Vellum</button>
-        <button type="button" data-set="paper" data-value="night">Night</button>
+        <button type="button" data-set="paper" data-value="cream">Cream</button>
+        <button type="button" data-set="paper" data-value="sepia">Sepia</button>
+        <button type="button" data-set="paper" data-value="lamp">Lamp</button>
       </div>
     </fieldset>
 
-    <div id="reader-focus-group">
-      <label class="reader__switch" id="reader-focus-row">
-        <span>Focus reading</span>
-        <input type="checkbox" id="reader-focus">
-      </label>
-
-      <fieldset class="reader__group">
-        <legend>Dimming</legend>
-        <div class="seg">
-          <button type="button" data-set="dim" data-value="soft">Soft</button>
-          <button type="button" data-set="dim" data-value="medium">Medium</button>
-          <button type="button" data-set="dim" data-value="deep">Deep</button>
-        </div>
-      </fieldset>
-    </div>
+    <label class="reader__switch" id="reader-focus-row">
+      <span>Focus reading</span>
+      <input type="checkbox" id="reader-focus">
+    </label>
 
     <button type="button" class="reader__reset" id="reader-reset">Reset</button>
   </section>
 
-  <button type="button" class="reader__fab" id="focus-toggle" aria-pressed="false" title="Focus reading (F)" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h6"/><path d="M10 17h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+  <button type="button" class="reader__fab reader__fab--focus" id="focus-toggle" aria-pressed="false" title="Focus reading (F)" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h7"/><path d="M14.5 4.5l5 5L10 19l-5-1 1-5z"/><path d="M13 6l5 5"/></svg>
     <span class="sr">Focus reading</span>
   </button>
   <button type="button" class="reader__fab" id="reader-toggle" aria-expanded="false" aria-controls="reader-panel" title="Reading settings">

@@ -6,39 +6,21 @@ layout: default
   <header class="hero">
     <h1 class="hero__title">
       {% assign words = site.tagline | split: '•' %}
-      {% for word in words %}<span class="hero__word">{{ word | strip }}</span>{% unless forloop.last %}<span class="hero__sep" aria-hidden="true"></span>{% endunless %}{% endfor %}
+      {% for word in words %}<span class="hero__word">{{ word | strip }}</span>{% endfor %}
     </h1>
   </header>
-
-  <section class="section" aria-labelledby="latest-title">
-    <div class="section-head">
-      <h2 class="section-head__title" id="latest-title">Latest notes</h2>
-      <a class="section-head__more" href="{{ '/archives/' | relative_url }}">All notes</a>
-    </div>
-    {% if page.latest.size > 0 %}
-      <div class="entries">
-        {% for post in page.latest %}
-          {% include post-entry.html post=post %}
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="empty">The first note is on its way.</p>
-    {% endif %}
-  </section>
-
-  <section class="section" aria-labelledby="series-title">
-    <div class="section-head">
-      <h2 class="section-head__title" id="series-title">Series</h2>
-      <a class="section-head__more" href="{{ '/series/' | relative_url }}">All {{ page.region_total }} series</a>
-    </div>
-    {% include deck.html items=page.regions %}
-  </section>
+  <h2 class="section-title">Series</h2>
+  {% include deck.html items=page.regions %}
+  {% if page.region_total > page.regions.size %}
+    <p class="more-link"><a href="{{ '/series/' | relative_url }}">All {{ page.region_total }} series</a></p>
+  {% endif %}
 {% else %}
   <header class="page-head">
     <h1 class="page-head__title">{{ page.title | default: "Series" }}</h1>
-    <p class="page-head__lead">{{ page.paginator.total }} {% if page.paginator.total == 1 %}series{% else %}series{% endif %}</p>
+    {% if page.lead %}
+      <p class="page-head__lead">{{ page.lead }}</p>
+    {% endif %}
   </header>
-
   {% include deck.html items=page.items %}
   {% include pager.html p=page.paginator %}
 {% endif %}
