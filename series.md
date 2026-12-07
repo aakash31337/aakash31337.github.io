@@ -2,5 +2,5 @@
 layout: deck
 title: Series
 permalink: /series/
-nav_order: 1
+nav_order: 3
 ---

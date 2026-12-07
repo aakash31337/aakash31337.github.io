@@ -1,6 +1,6 @@
 ---
 layout: archives
-title: Archive
+title: Posts
 permalink: /archives/
-nav_order: 4
+nav_order: 2
 ---
