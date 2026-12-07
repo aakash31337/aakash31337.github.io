@@ -1167,11 +1167,13 @@ html[data-width='full'] .prose { max-width: none; }
 .toc {
   position: sticky;
   top: 24px;
-  padding: 1rem 0.9rem 0.8rem;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 0.9rem 0.7rem 0.7rem;
   background: var(--card);
-  border: 1.5px dashed var(--card-line);
-  border-radius: 3px;
-  transform: rotate(1.2deg);
+  border: 1px solid var(--card-line);
+  border-radius: 6px;
+  z-index: 2;
 }
 
 .toc[hidden] {
@@ -1195,8 +1197,8 @@ html[data-width='full'] .prose { max-width: none; }
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 0.8rem;
+  line-height: 1.3;
 }
 
 .toc__list a {
@@ -1217,9 +1219,8 @@ html[data-width='full'] .prose { max-width: none; }
   background: var(--hl-1);
 }
 
-.toc__item--3 a {
-  padding-left: 1.2rem;
-  font-size: 0.8rem;
+.toc__item--3 {
+  display: none;
 }
 
 .post-foot {
@@ -1843,6 +1844,7 @@ html[data-align='justify'] .reader__preview {
   display: block;
   width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
   height: auto;
   padding: 8px;
   background: #fffaf0;
