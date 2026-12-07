@@ -1,7 +1,15 @@
-# Optional per-series settings. A series itself is created automatically from
-# the first category of a post; this file only adds a description or a fixed
-# position in the menu.
+# Series that exist before their first post is published.
 #
-# - name: <series name, exactly as the first category>
-#   description: <optional>
+# A series is normally created by the first category of a post:
+#
+#   categories: [Series Name, Sub Topic]
+#
+# Add an entry here only for a series you want on the site before its first
+# post, or to fix its position in the deck.
+#
+# - name: Series Name
+#   description: <optional, shown on the series page>
 #   order: <optional, lower shows first>
+
+- name: AI Foundations for Security Engineers
+  order: 1
