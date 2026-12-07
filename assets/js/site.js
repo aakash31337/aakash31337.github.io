@@ -5,7 +5,7 @@
 
   var root = document.documentElement;
   var STORE = 'a31-reader';
-  var DEFAULTS = { font: 'serif', size: window.innerWidth >= 1500 ? 21 : 19, lh: 1.9, ls: 0, align: 'left', width: 'full', lines: true, dim: 0.22, paper: 'cream', focus: false };
+  var DEFAULTS = { font: 'serif', size: window.innerWidth >= 1500 ? 21 : 19, lh: 1.9, ls: 0, align: 'left', width: 'full', lines: true, dim: 0.22, paper: 'cream', focus: false, lang: 'en' };
   var prose = document.querySelector('.prose');
   var isPost = !!document.getElementById('post-content');
 
@@ -198,6 +198,59 @@
     return state;
   };
 
+  var langRow = document.getElementById('reader-lang-row');
+  var langNodes = [];
+  var langOn = false;
+  var LANG_SKIP = /^(PRE|CODE|KBD|SAMP|SCRIPT|STYLE|SVG|MATH|TEXTAREA)$/;
+  var LANG_INLINE = /^(A|STRONG|EM|B|I|SPAN|MARK|SMALL|U)$/;
+
+  var collectLang = function () {
+    var found = [];
+    [prose, document.querySelector('.post-title')].forEach(function (host) {
+      if (!host) { return; }
+      var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!/[A-Za-z]/.test(node.nodeValue)) { return NodeFilter.FILTER_REJECT; }
+          if (node.parentElement && LANG_INLINE.test(node.parentElement.tagName) && node.nodeValue.trim().split(/\s+/).length <= 3) { return NodeFilter.FILTER_REJECT; }
+          for (var el = node.parentElement; el && el !== host.parentElement; el = el.parentElement) {
+            if (LANG_SKIP.test(el.tagName) || el.hasAttribute('data-no-hinglish')) { return NodeFilter.FILTER_REJECT; }
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      while (walker.nextNode()) { found.push(walker.currentNode); }
+    });
+    return found;
+  };
+
+  var applyLang = function () {
+    if (!prose || !window.Hinglish) { return; }
+    var want = state.lang === 'hi';
+    if (want === langOn) { return; }
+
+    if (want) {
+      langNodes = collectLang().map(function (node) {
+        var orig = node.nodeValue;
+        var out = orig;
+        try { out = window.Hinglish.convert(orig); } catch (e) { out = orig; }
+        node.nodeValue = out;
+        return { node: node, orig: orig };
+      });
+    } else {
+      langNodes.forEach(function (item) { item.node.nodeValue = item.orig; });
+      langNodes = [];
+    }
+
+    langOn = want;
+    prose.setAttribute('lang', want ? 'hi-Latn' : (root.getAttribute('lang') || 'en'));
+
+    Array.prototype.forEach.call(document.querySelectorAll('#toc-list a'), function (a) {
+      var target = document.getElementById((a.getAttribute('href') || '').slice(1));
+      if (target) { a.textContent = target.textContent; }
+    });
+    queueSnap();
+  };
+
   var sizeStep;
   var state = readSaved();
 
@@ -237,6 +290,7 @@
     if (linesBox) { linesBox.checked = !!state.lines; }
     if (focusBtn) { focusBtn.setAttribute('aria-pressed', String(!!state.focus)); }
 
+    applyLang();
     queueSnap();
     queueFocus();
   };
@@ -252,6 +306,7 @@
     if (focusRow) { focusRow.hidden = !prose; }
     if (dimRow) { dimRow.hidden = !prose; }
     if (focusHead) { focusHead.hidden = !prose; }
+    if (langRow) { langRow.hidden = !prose || !window.Hinglish; }
 
     toggle.addEventListener('click', function () {
       var open = panel.hidden;
