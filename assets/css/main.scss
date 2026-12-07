@@ -182,9 +182,8 @@ img {
 
 .desk {
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 14px;
+  margin: 0;
+  padding: 0 14px 0 22px;
 }
 
 @media (min-width: 760px) {
@@ -193,7 +192,7 @@ img {
   }
 
   .desk {
-    padding: 0 32px;
+    padding: 0 3vw 0 4vw;
   }
 }
 
@@ -350,8 +349,22 @@ img {
 
 @media (min-width: 760px) {
   .sheet {
-    padding-right: 2.6rem;
+    padding-right: 3.5rem;
     padding-top: 2.8rem;
+  }
+}
+
+@media (min-width: 1500px) {
+  :root {
+    --fs: 21px;
+  }
+
+  .deck {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  .deck--posts {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }
 
@@ -666,7 +679,7 @@ img {
 
 @media (min-width: 1040px) {
   .post-body {
-    grid-template-columns: minmax(0, 40rem) 190px;
+    grid-template-columns: minmax(0, 54rem) 220px;
     gap: 3rem;
   }
 }
@@ -690,7 +703,7 @@ img {
 }
 
 .page-body.prose {
-  max-width: 40rem;
+  max-width: 54rem;
 }
 
 .prose h2,
@@ -1083,7 +1096,7 @@ img {
 
 .post-foot {
   margin-top: 3rem;
-  max-width: 22rem;
+  max-width: 26rem;
 }
 
 .post-foot__label {

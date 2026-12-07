@@ -5,7 +5,7 @@
 
   var root = document.documentElement;
   var STORE = 'a31-reader';
-  var DEFAULTS = { font: 'serif', size: 19, lh: 1.8, paper: 'cream', focus: false };
+  var DEFAULTS = { font: 'serif', size: window.innerWidth >= 1500 ? 21 : 19, lh: 1.8, paper: 'cream', focus: false };
   var prose = document.querySelector('.prose');
   var isPost = !!document.getElementById('post-content');
 
