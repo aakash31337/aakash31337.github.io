@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+{% if page.url == '/' %}
+  <header class="hero">
+    <h1 class="hero__title">
+      {% assign words = site.tagline | split: '•' %}
+      {% for word in words %}<span class="hero__word">{{ word | strip }}</span>{% endfor %}
+    </h1>
+  </header>
+  <h2 class="section-title">Series</h2>
+{% else %}
+  <header class="page-head">
+    <h1 class="page-head__title">{{ page.title | default: "Series" }}</h1>
+    {% if page.lead %}
+      <p class="page-head__lead">{{ page.lead }}</p>
+    {% endif %}
+  </header>
+{% endif %}
+
+{% include deck.html %}

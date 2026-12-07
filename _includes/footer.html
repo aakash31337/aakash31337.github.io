@@ -1,0 +1,9 @@
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <p class="site-foot__copy">© {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+    <p class="site-foot__links">
+      <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </p>
+  </div>
+</footer>

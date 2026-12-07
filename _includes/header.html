@@ -1,0 +1,32 @@
+<header class="site-head">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <img
+      class="brand__mark"
+      src="{{ site.avatar | relative_url }}"
+      alt=""
+      width="46"
+      height="46"
+      loading="eager"
+    >
+    <span class="brand__name">{{ site.title }}</span>
+  </a>
+
+  {% assign nav_pages = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" %}
+  <nav class="tabs" aria-label="Primary">
+    {% for item in nav_pages %}
+      {% assign is_active = false %}
+      {% if page.url == item.url %}
+        {% assign is_active = true %}
+      {% elsif page.url == '/' and item.url == '/series/' %}
+        {% assign is_active = true %}
+      {% elsif item.url != '/' and page.url contains item.url %}
+        {% assign is_active = true %}
+      {% endif %}
+      <a
+        class="tab{% if is_active %} is-active{% endif %}"
+        href="{{ item.url | relative_url }}"
+        {% if is_active %}aria-current="page"{% endif %}
+      >{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>

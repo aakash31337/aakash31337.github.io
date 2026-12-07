@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+{% assign reading_minutes = content | reading_time %}
+
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+
+<article class="post">
+      <header class="post-head">
+      {% if page.series %}
+        <p class="post-kicker">
+          <a href="{{ page.series_url | relative_url }}">{{ page.series }}</a>
+          <span class="post-kicker__pos">
+            {{ page.series_index | prepend: '0' | slice: -2, 2 }} / {{ page.series_total | prepend: '0' | slice: -2, 2 }}
+          </span>
+        </p>
+      {% endif %}
+
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        <span>{{ reading_minutes }} min read</span>
+      </p>
+    </header>
+
+    <div class="post-body">
+      <div class="prose" id="post-content">
+        {{ content }}
+      </div>
+
+      <aside class="toc" id="toc" hidden>
+        <p class="toc__label">On this page</p>
+        <ol class="toc__list" id="toc-list"></ol>
+      </aside>
+    </div>
+
+    {% if page.series %}
+      {% assign series_page = site.pages | where: "layout", "series" | where: "title", page.series | first %}
+      {% assign next_post = series_page.posts[page.series_index] %}
+      <nav class="post-foot" aria-label="Series">
+        {% if next_post %}
+          {% assign next_num = next_post.series_index | prepend: '0' | slice: -2, 2 %}
+          <p class="post-foot__label">Next in this series</p>
+          {% include post-card.html post=next_post num=next_num %}
+        {% else %}
+          <p class="post-foot__label">
+            <a href="{{ page.series_url | relative_url }}">{{ page.series }}</a>
+          </p>
+        {% endif %}
+      </nav>
+    {% endif %}
+</article>

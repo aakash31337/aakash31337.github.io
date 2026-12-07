@@ -1,23 +1,20 @@
 ---
-layout: page
+layout: default
 ---
 
-<header class="series-header">
-  <h1 class="series-title">{{ page.title }}</h1>
-</header>
+  <header class="page-head">
+    <p class="page-head__kicker">
+      <a href="{{ '/series/' | relative_url }}">Series</a>
+    </p>
+    <h1 class="page-head__title">{{ page.title }}</h1>
+    <p class="page-head__meta">
+      {{ page.posts.size }} {% if page.posts.size == 1 %}note{% else %}notes{% endif %}
+    </p>
+  </header>
 
-{{ content }}
-
-<ol class="series-posts">
-  {% for post in page.posts %}
-  <li class="series-post">
-    <span class="series-post-index" aria-hidden="true">{{ forloop.index }}</span>
-    <div class="series-post-body">
-      <a class="series-post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <p class="series-post-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      </p>
-    </div>
-  </li>
-  {% endfor %}
-</ol>
+  <div class="deck deck--posts">
+    {% for post in page.posts %}
+      {% assign position = forloop.index | prepend: '0' | slice: -2, 2 %}
+      {% include post-card.html post=post num=position %}
+    {% endfor %}
+  </div>

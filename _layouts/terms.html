@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+{% if page.term_kind == 'tags' %}
+  {% assign groups = site.tags | sort %}
+  {% assign root = '/tags/' %}
+{% else %}
+  {% assign groups = site.categories | sort %}
+  {% assign root = '/categories/' %}
+{% endif %}
+
+  <header class="page-head">
+    <h1 class="page-head__title">{{ page.title }}</h1>
+  </header>
+
+  <ul class="terms">
+    {% for pair in groups %}
+      {% assign name = pair[0] %}
+      {% assign posts = pair[1] %}
+      <li class="terms__item">
+        {% assign term_url = name | slugify | prepend: root %}
+        <a href="{{ term_url | relative_url }}">
+          <span class="terms__name">{{ name }}</span>
+          <span class="terms__count">{{ posts.size }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
