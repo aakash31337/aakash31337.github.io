@@ -1,0 +1,13 @@
+# Series that exist before their first post is published.
+#
+# A series is normally created by the first category of a post:
+#
+#   categories: [Series Name, Sub Topic]
+#
+# Add an entry here only for a series you want on the site before its first
+# post, or to fix its position and description.
+#
+# - name: Series Name
+#   description: <optional, shown on the series page>
+#   order: <optional, lower shows first>
+

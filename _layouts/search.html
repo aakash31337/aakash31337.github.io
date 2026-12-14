@@ -1,0 +1,25 @@
+---
+layout: default
+---
+
+  <header class="page-head">
+    <h1 class="page-head__title">{{ page.title }}</h1>
+  </header>
+
+  <div class="search">
+    <label class="search__label" for="search-input">Search posts</label>
+    <input
+      class="search__input"
+      id="search-input"
+      type="search"
+      placeholder="Keyword, title, tag"
+      autocomplete="off"
+      spellcheck="false"
+    >
+    <p class="search__status" id="search-status" hidden></p>
+    <div class="deck deck--posts" id="search-results"></div>
+  </div>
+
+<script>
+  window.SEARCH_INDEX_URL = "{{ '/search.json' | relative_url }}";
+</script>

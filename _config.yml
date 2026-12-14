@@ -1,0 +1,61 @@
+# Site configuration
+
+title: aakash31337
+tagline: Learn • Explore • Secure
+description: Learn • Explore • Secure
+
+url: "https://aakash31337.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Kolkata
+
+author:
+  name: aakash31337
+  url: https://github.com/aakash31337
+
+github_username: aakash31337
+
+avatar: /assets/img/avatar.jpg
+social_preview_image: /assets/img/logo.jpg
+
+permalink: /posts/:title/
+
+# Plugins that are not part of the visual layer
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    block:
+      line_numbers: true
+      start_line: 1
+
+sass:
+  style: compressed
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - "*.gemspec"
